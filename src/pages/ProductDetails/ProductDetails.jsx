@@ -2,7 +2,7 @@
  * display correct product using id
  */
 
-import React from "react";
+import React, {useState} from "react";
 import { useParams, Link } from "react-router-dom";
 import { products } from "../../data/products";
 import { useCart } from "../../context/CartContext";
@@ -13,6 +13,9 @@ export default function ProductDetails() {
   // 1. Grab the dynamic :id parameter from the URL
   const { id } = useParams();
   const { addToCart } = useCart(); 
+
+  // Local state to track button feedback text inside this component only
+  const [isAdded, setIsAdded] = useState(false);
 
   //2. Find the specific product matching this id (Convert string to number)
   const product = products.find(p => p.id === parseInt(id));
@@ -28,6 +31,17 @@ export default function ProductDetails() {
       </div>
     );
   }
+
+  // Handle the localized button click feedback interaction
+  const handleAddToCart = () => {
+    addToCart(product);
+    setIsAdded(true);
+
+    // Reset the button text back to normal after 2 seconds
+    setTimeout(() => {
+      setIsAdded(false);
+    }, 2000);
+  };
 
   return (
 
@@ -60,10 +74,14 @@ export default function ProductDetails() {
             <p className="details-description">{product.description}</p>
           </div>
 
-          {/* Action button */}
           {/* Action button connected to our Context API */}
-          <button className="add-to-cart-btn" onClick={() => addToCart(product)}>
-            Add to Cart
+    
+          <button
+            className={`add-to-cart-btn ${isAdded ? 'success-state' : ''}`}
+            onClick={handleAddToCart}
+            disabled={isAdded}
+          >
+            {isAdded ? '✓ Added to Cart' : 'Add to Cart'}
           </button>
         </div>
       </div>

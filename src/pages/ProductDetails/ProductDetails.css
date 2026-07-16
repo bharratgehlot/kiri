@@ -130,6 +130,24 @@
   margin-top: 20px;
 }
 
+/* Style adjustment when the item is successfully added */
+.add-to-cart-btn.success-state {
+  background: #34c759;
+  /* Modern, clean green */
+  color: #fff;
+  cursor: default;
+}
+
+/* Subtle animation to make the text change feel premium */
+.add-to-cart-btn {
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.add-to-cart-btn:active {
+  transform: scale(0.98);
+  /* Tiny physical press down effect */
+}
+
 /* Responsive collapse rules */
 @media (max-width: 768px) {
   .details-container {

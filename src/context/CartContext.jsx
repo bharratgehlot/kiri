@@ -17,9 +17,19 @@ export function CartProvider({ children }) {
     return localData ? JSON.parse(localData) : [];
   });
 
+  const [wishlist, setWishlist] = useState(() => {
+    const localWishlist = localStorage.getItem('kiri_wishlist');
+    return localWishlist ? JSON.parse(localWishlist) : [];
+  });
+
   useEffect(() => {
     localStorage.setItem('kiri_cart', JSON.stringify(cart));
   }, [cart]);
+
+  // Sync Wishlist to Local Storage
+  useEffect(() => {
+    localStorage.setItem('kiri_wishlist', JSON.stringify(wishlist));
+  }, [wishlist]);
 
   // Action 1: Add item to cart
   const addToCart = (product) => {
@@ -54,6 +64,17 @@ export function CartProvider({ children }) {
     );
   };
 
+  // Toggle item in wishlist (Adds if missing, removes if present)
+  const toggleWishlist = (product) => {
+    setWishlist((prevWishlist) => {
+      const isAlreadyWishlisted = prevWishlist.some((item) => item.id === product.id);
+      if (isAlreadyWishlisted) {
+        return prevWishlist.filter((item) => item.id !== product.id);
+      }
+      return [...prevWishlist, product];
+    });
+  };
+
   // Action 4: Compute Grand Total and Total Items dynamically
   const cartTotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
   const cartCount = cart.reduce((count, item) => count + item.quantity, 0);
@@ -65,7 +86,9 @@ export function CartProvider({ children }) {
       removeFromCart,
       updateQuantity,
       cartTotal,
-      cartCount
+      cartCount,
+      wishlist,
+      toggleWishlist
     }}>
       {children}
     </CartContext.Provider>
