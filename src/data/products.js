@@ -121,11 +121,11 @@ export const products = [
   },
   {
     id: 16,
-    name: "HD Streaming Webcam",
-    price: 89.99,
-    description: "Crisp low-light autofocus sensor with dual noise-canceling studio microphones.",
+    name: "Premium Desktop Webcam",
+    price: 69.99,
+    description: "Crisp 1080p video sensor equipped with autofocus and an integrated low-light exposure correction engine.",
     category: "Electronics",
-    image: "https://images.unsplash.com/photo-1603162589841-f6e4740b21a7?auto=format&fit=crop&w=600&q=80"
+    image: "https://images.unsplash.com/photo-1629429408209-1f912961dbd8?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 17,
@@ -169,11 +169,11 @@ export const products = [
   },
   {
     id: 22,
-    name: "Leather Desk Pad",
-    price: 45.00,
-    description: "Smooth writing surface providing heavy protection for workstation desktop areas.",
+    name: "Minimalist Felt Desk Mat",
+    price: 38.00,
+    description: "Anti-slip eco-felt workstation mat designed to provide a textured, comfortable layout for peripherals.",
     category: "Accessories",
-    image: "https://images.unsplash.com/photo-1632292224971-0d45778bd364?auto=format&fit=crop&w=600&q=80"
+    image: "https://images.unsplash.com/photo-1585776245991-cf89dd7fc73a?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 23,
@@ -238,5 +238,45 @@ export const products = [
     description: "Sweat-proof wing-tip structure maintaining locking secure compression holds during runs.",
     category: "Electronics",
     image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 31,
+    name: "Anodized Aluminum Organizer",
+    price: 29.99,
+    description: "Weighted metallic desktop dock crafted beautifully for holding active tools and writing instruments.",
+    category: "Accessories",
+    image: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 32,
+    name: "Vintage Leather Journal",
+    price: 32.00,
+    description: "Handcrafted unlined parchment sheets bound securely within a dark espresso distressed leather cover.",
+    category: "Accessories",
+    image: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 33,
+    name: "Oversized Waffle Knit Hoodie",
+    price: 75.00,
+    description: "Heavyweight drop-shoulder cotton cut with textured waffle patterns for a modern premium silhouette.",
+    category: "Apparel",
+    image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 34,
+    name: "Classic Diver Leather Strap",
+    price: 18.00,
+    description: "Waterproof tanned calfskin leather band finished with a brushed silver buckle closure mechanism.",
+    category: "Watches",
+    image: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 35,
+    name: "Mechanical Numpad Module",
+    price: 45.00,
+    description: "Standalone mechanical numeric pad featuring linear yellow switches and custom dye-sub keys.",
+    category: "Electronics",
+    image: "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=600&q=80"
   }
 ];
