@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import { CartProvider } from './context/CartContext';
 import ProductListing from './pages/ProductListing/ProductListing';
 import ProductDetails from './pages/ProductDetails/ProductDetails';
 import Cart from './pages/Cart/Cart';
@@ -7,7 +8,7 @@ import './App.css';
 
 function App() {
   return (
-
+<CartProvider>
     <Router>
       <div className="app-container">
         {/* Navbar stays globally visible across all routes */}
@@ -27,7 +28,7 @@ function App() {
         </main>
       </div>
     </Router>
-
+    </CartProvider>
   );
 }
 
