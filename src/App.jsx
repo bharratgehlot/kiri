@@ -1,16 +1,33 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import ProductListing from './pages/ProductListing/ProductListing';
+import ProductDetails from './pages/ProductDetails/ProductDetails';
+import Cart from './pages/Cart/Cart';
 import './App.css';
 
 function App() {
   return (
-    <div className="app-container">
-      <header>
-        <h1>Kiri</h1>
-      </header>
-      <main>
-        {/* Your Product Listing component will go here */}
-        <p>Welcome to Kiri. Product listing coming soon!</p>
-      </main>
-    </div>
+
+    <Router>
+      <div className="app-container">
+        {/* Navbar stays globally visible across all routes */}
+        <Navbar />
+
+        <main className="main-content">
+          <Routes>
+            {/* Main Product Grid view */}
+            <Route path="/" element={<ProductListing />} />
+
+            {/* Dynamic Product Detail view using product ID */}
+            <Route path="/product/:id" element={<ProductDetails />} />
+
+            {/* Shopping Cart view */}
+            <Route path="/cart" element={<Cart />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
+
   );
 }
 
